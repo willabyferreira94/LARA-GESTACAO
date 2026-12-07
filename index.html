@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minha gestação</title>
+<meta name="claude:search" content="Plataforma pessoal de acompanhamento da gestação: saudação do dia, idade gestacional pela DUM ou pelo ultrassom, data provável do parto e um anel de 40 semanas. Abas para consultar quais remédios básicos podem ser usados, registrar remédios de uso contínuo e avulsos, escrever um diário de como foi o dia anterior com campos personalizáveis e preencher o próprio histórico de saúde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender and encouraging, clinically exact; speaks to her by name.
+   IDEA: a pregnancy notebook made of frosted glass floating over a soft colour field she chooses.
+   PICTURE: the 40-week ring beside the greeting on a glass cover; glass tabs float above glass cards.
+   COLOUR and TYPE: six palettes (accent + three soft blobs), light and dark; status green/amber/red kept. Fraunces titles, Figtree body.
+   LAYOUT: glass cover (greeting, date, figures, ring, edit panel, colours), floating glass tab bar, one section per tab. */
+:root{color-scheme:light dark;
+--a:light-dark(#0f6b66,#5fd4c8);--a2:light-dark(#d9482c,#ff8a6e);
+--b1:light-dark(#9fe3d8,#0f4f4a);--b2:light-dark(#ffc9b8,#5a2a22);--b3:light-dark(#bfe0ff,#1c3150);
+--bg:light-dark(#f4f6f8,#0c0f14);--surf:light-dark(#ffffff,#1a1e26);
+--ink:light-dark(#142026,#eef2f6);--mut:light-dark(#52606a,#a3afba);
+--glass:light-dark(rgba(255,255,255,.52),rgba(28,32,40,.48));
+--glass2:light-dark(rgba(255,255,255,.74),rgba(40,45,56,.62));
+--gline:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.13));
+--hl:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));
+--line:light-dark(rgba(20,32,40,.12),rgba(255,255,255,.12));
+--sh:light-dark(rgba(30,40,70,.16),rgba(0,0,0,.45));
+--card:var(--glass2);--teal:var(--a);--coral:var(--a2);
+--teal2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.06));
+--ok:light-dark(#17804f,#4cc98b);--okb:light-dark(rgba(23,128,79,.13),rgba(76,201,139,.16));
+--cu:light-dark(#9a5800,#f0ad3a);--cub:light-dark(rgba(154,88,0,.13),rgba(240,173,58,.16));
+--no:light-dark(#c0262d,#ff6b6b);--nob:light-dark(rgba(192,38,45,.11),rgba(255,107,107,.15))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(38vmax 34vmax at 12% 8%,var(--b1),transparent 70%),radial-gradient(40vmax 36vmax at 92% 22%,var(--b2),transparent 70%),radial-gradient(46vmax 40vmax at 50% 98%,var(--b3),transparent 70%),radial-gradient(30vmax 26vmax at 80% 70%,var(--b1),transparent 70%);filter:saturate(1.15)}
+.glass,.hero,.panel,.card,.item,.fact,.tabs,.alert,.tip,.tpop,.ccard{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hl),0 12px 32px -14px var(--sh)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
+.band{padding:clamp(14px,3vw,36px) max(4vw,12px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;border-radius:30px;padding:clamp(20px,3.6vw,44px)}
+.cov{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
+header h1{font-size:clamp(32px,5vw,50px);padding-right:56px}
+.today{margin:8px 0 0;color:var(--mut);font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.fact{border-radius:20px;padding:12px 16px;background:var(--glass2)}
+.fact span{display:block;font-size:13px;color:var(--mut)}
+.fact b{display:block;font:700 22px/1.15 Fraunces,serif;margin-top:2px}
+.fact small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.ring{width:clamp(170px,22vw,230px);aspect-ratio:1;filter:drop-shadow(0 8px 18px var(--sh))}
+.ring text{font-family:Fraunces,serif}
+.ebtn{margin-top:16px;background:var(--a);color:light-dark(#fff,#0c0f14);border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px var(--a)}
+.gpanel{margin-top:18px;background:var(--glass2);border:1px solid var(--gline);border-radius:22px;padding:18px}
+.gpanel[hidden]{display:none}
+.tbtn{position:absolute;top:clamp(14px,2.4vw,24px);right:clamp(14px,2.4vw,24px);width:46px;height:46px;border-radius:50%;border:1px solid var(--gline);background:var(--glass2);font-size:21px;cursor:pointer;box-shadow:inset 0 1px 0 var(--hl),0 6px 16px -8px var(--sh);z-index:3}
+.tpop{position:absolute;top:76px;right:clamp(14px,2.4vw,24px);z-index:8;width:min(340px,calc(100% - 28px));border-radius:24px;padding:18px;background:light-dark(rgba(255,255,255,.9),rgba(30,34,42,.92))}
+.tpop[hidden]{display:none}
+.tpop h3{font-size:18px;margin-bottom:10px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sw button{border:1.5px solid var(--gline);background:var(--glass);border-radius:18px;padding:10px 4px 8px;cursor:pointer;display:grid;justify-items:center;gap:6px;color:var(--ink);font-size:13px;font-weight:600}
+.sw button i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 3px 8px -3px var(--sh)}
+.sw button[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--glass);border:1px solid var(--gline);flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--mut);border-radius:99px;padding:7px 14px;min-height:36px;font-weight:600;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--ink);box-shadow:0 2px 8px -2px var(--sh)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px 16px}
+label{display:block;font-size:14px;font-weight:600}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{border:1px solid var(--gline);background:var(--glass2);color:var(--ink);border-radius:14px;padding:9px 12px;min-height:44px;box-shadow:inset 0 1px 2px var(--line)}
+textarea{min-height:76px;resize:vertical}
+.hint{font-size:13px;color:var(--mut);font-weight:400;margin:4px 0 0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer;background:var(--a);color:light-dark(#fff,#0c0f14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px var(--a)}
+.btn.g{background:var(--glass2);color:var(--ink);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hl)}
+.btn.s{padding:6px 14px;min-height:36px;font-size:14px}
+.btn.d{background:transparent;color:var(--no);border:1.5px solid var(--no);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav{position:sticky;top:10px;z-index:6;padding:0 max(4vw,12px)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px;max-width:1240px;margin:0 auto;border-radius:99px;align-items:center;scrollbar-width:none;background:var(--glass2)}
+.tabs a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;padding:10px 18px;border-radius:99px}
+.tabs a[aria-current=page]{color:light-dark(#fff,#0c0f14);background:var(--a);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px -4px var(--a)}
+section[hidden]{display:none}
+.lead{color:var(--mut);margin:8px 0 18px;max-width:70ch}
+.sync{font-size:12.5px;color:var(--mut);margin-left:auto;padding:0 12px;white-space:nowrap}
+/* remédios */
+.search{width:100%;border-radius:99px;padding:12px 20px;min-height:50px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px}
+.chips.w{flex-wrap:wrap;overflow:visible;padding:6px 0 0}
+.chip{flex:none;border:1px solid var(--gline);background:var(--glass2);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;box-shadow:inset 0 1px 0 var(--hl)}
+.chip[aria-pressed=true]{background:var(--a);color:light-dark(#fff,#0c0f14);border-color:var(--a)}
+.st .chip[data-s=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.st .chip[data-s=cu][aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.st .chip[data-s=no][aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.tip{margin:16px 0 0;padding:14px 18px;border-radius:20px;font-size:15px}
+.tip:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.card{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.lab{padding:10px 18px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.ok .lab{background:var(--okb);color:var(--ok)}.cu .lab{background:var(--cub);color:var(--cu)}.no .lab{background:var(--nob);color:var(--no)}
+.lab small{font-weight:500}
+.bd{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.br{font-size:13px;color:var(--mut);margin-top:3px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;padding:10px 12px;background:var(--teal2);border-radius:14px}
+dt{color:var(--mut);white-space:nowrap}dd{margin:0}
+.dose{font-size:14px}
+.pa{font-size:14px;border:1.5px solid var(--a2);border-radius:14px;padding:9px 12px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:20px;background:var(--glass)}
+.alert{background:var(--nob);border-radius:24px;padding:clamp(18px,3vw,30px);margin-top:28px}
+.alert h3{color:var(--no)}.alert ul{columns:2 300px;margin:12px 0 0;padding-left:20px}.alert li{margin-bottom:5px;break-inside:avoid}
+/* registros */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:start}
+.panel{border-radius:26px;padding:clamp(16px,2.4vw,26px)}
+.panel h3{margin-bottom:12px}
+.panel form{display:grid;gap:12px}
+.list{display:grid;gap:10px}
+.item{border-radius:20px;padding:12px 16px;display:grid;gap:4px}
+.item .t{font-weight:700}.item .m{font-size:14px;color:var(--mut)}
+.item.off{opacity:.6}
+.dtop{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.cbtn{display:inline-flex;align-items:center;gap:8px}
+.dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1 1 300px;max-width:440px}
+.day{min-height:70px;border-radius:20px;border:1px solid var(--gline);background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink);cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;line-height:1.1;padding:6px 4px;position:relative;box-shadow:inset 0 1px 0 var(--hl)}
+.day b{font-size:20px}
+.day i{font-style:normal;font-size:11px;color:var(--mut)}
+.day.f::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.day.sel{background:var(--a);border-color:var(--a);color:light-dark(#fff,#0c0f14);box-shadow:0 8px 18px -8px var(--a)}.day.sel i{color:inherit;opacity:.85}.day.sel.f::after{background:light-dark(#fff,#0c0f14)}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.arw{width:42px;height:42px;border-radius:50%;border:1px solid var(--gline);background:var(--glass2);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:inset 0 1px 0 var(--hl)}
+.arw:disabled{opacity:.35;cursor:not-allowed}
+.emo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px;max-width:470px}
+.emo button{border:1px solid var(--gline);background:var(--glass);color:var(--ink);border-radius:20px;padding:9px 2px 7px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:inherit;transition:transform .15s;box-shadow:inset 0 1px 0 var(--hl)}
+.emo button span{font-size:31px;line-height:1;filter:grayscale(.5);opacity:.72;transition:filter .15s,opacity .15s}
+.emo button small{font-size:11.5px;color:var(--mut);text-align:center;line-height:1.15}
+.emo button:hover span{filter:none;opacity:1}
+.emo button[aria-pressed="true"]{border-color:var(--a);background:color-mix(in srgb,var(--a) 16%,var(--glass2));transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--a),0 8px 18px -8px var(--a)}
+.emo button[aria-pressed="true"] span{filter:none;opacity:1}
+.emo button[aria-pressed="true"] small{color:var(--ink);font-weight:700}
+.fld{border-top:1px solid var(--line);padding:16px 0 4px}
+.fld:first-child{border-top:0;padding-top:4px}
+.fld>.q{font-weight:700;font-size:17px}
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ed{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.4fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.ed .row{gap:4px;flex-wrap:nowrap}
+/* evolução */
+.chart[hidden],#dMain[hidden],.dnav[hidden]{display:none}
+.chead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:6px}
+.cgrid{display:grid;gap:16px;margin-top:16px}
+.ccard{border-radius:26px;padding:16px clamp(14px,2vw,22px) 12px}
+.ctop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ctop .big{font-size:38px;line-height:1}
+.ctop h3{font-size:19px}
+.ctop .m{font-size:14px;color:var(--mut)}
+.trend{margin-left:auto;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--glass2);border:1px solid var(--gline)}
+.cv{position:relative;margin-top:8px}
+.cv svg{display:block;width:100%;overflow:visible}
+.cv .grid-l{stroke:var(--line);stroke-width:1}
+.cv .ax{fill:var(--mut);font-size:11px;font-family:Figtree,sans-serif}
+.cv .ln{fill:none;stroke:var(--a);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cv .ar{fill:var(--a);opacity:.1}
+.cv .dot{fill:var(--a);stroke:var(--surf);stroke-width:2}
+.cv .xh{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.ctt{position:absolute;pointer-events:none;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:13px;box-shadow:0 8px 20px -8px var(--sh);white-space:nowrap;transform:translate(-50%,-110%);z-index:2}
+.ctt[hidden]{display:none}
+.ctt b{display:block}
+.ctab{margin-top:16px}
+.ctab summary{cursor:pointer;font-weight:600;color:var(--mut)}
+.ctab table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+.ctab th,.ctab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ctab .tw{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:600;z-index:20;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.cov{grid-template-columns:minmax(0,1fr)}.ring{justify-self:center;grid-row:1}.two{grid-template-columns:minmax(0,1fr)}.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}header h1{padding-right:0}}
+@media(prefers-reduced-motion:no-preference){.card,.item,.ccard{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(5px)}}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:var(--surf);--glass2:var(--surf)}}
+</style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="hero">
+  <button class="tbtn" id="tbtn" type="button" aria-expanded="false" aria-controls="tpop" aria-label="Cores e aparência" title="Cores e aparência">🎨</button>
+  <div class="tpop" id="tpop" hidden>
+    <h3>Suas cores</h3>
+    <div class="sw" id="sw"></div>
+    <h3 style="margin-top:16px">Aparência</h3>
+    <div class="seg" id="smode"><button type="button" data-m="auto">Automática</button><button type="button" data-m="light">Clara</button><button type="button" data-m="dark">Escura</button></div>
+  </div>
+  <div class="cov">
+    <div>
+      <h1 id="hello">Olá, Mamãe Lara</h1>
+      <p class="today" id="today"></p>
+      <div class="facts">
+        <div class="fact"><span>Sua idade</span><b id="fAge">—</b><small id="fAgeS">informe sua data de nascimento</small></div>
+        <div class="fact"><span>Idade do bebê</span><b id="fIg">—</b><small id="fIgS">informe a DUM ou o ultrassom</small></div>
+        <div class="fact"><span>Data provável do parto</span><b id="fDpp">—</b><small id="fDppS"></small></div>
+      </div>
+      <button class="ebtn" id="gbtn" aria-expanded="false" aria-controls="gpanel">Atualizar dados da gestação</button>
+      <button class="ebtn" id="gconn" type="button" style="margin-left:10px">Entrar com Google (backup)</button>
+    </div>
+    <svg class="ring" id="ring" viewBox="0 0 200 200" role="img" aria-label="Progresso da gestação"></svg>
+  </div>
+  <form class="gpanel" id="gpanel" hidden>
+    <div class="fg">
+      <label>Como quer ser chamada<input name="nome" autocomplete="given-name"></label>
+      <label>Sua data de nascimento<input type="date" name="nasc"></label>
+      <label>Data da última menstruação (DUM)<input type="date" name="dum"></label>
+      <label>Data do ultrassom<input type="date" name="usgData"><span class="hint">de preferência o primeiro, do 1º trimestre</span></label>
+      <label>Idade gestacional no ultrassom<span class="row" style="flex-wrap:nowrap"><input type="number" name="usgSem" min="0" max="42" placeholder="semanas" aria-label="semanas"><input type="number" name="usgDias" min="0" max="6" placeholder="dias" aria-label="dias"></span></label>
+      <label>Data provável do parto do pré-natal<input type="date" name="dpp"><span class="hint">se o obstetra definiu uma data, ela vale sobre as contas</span></label>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="ebtn" style="margin:0" type="submit">Salvar</button><span class="hint" id="gcalc"></span></div>
+  </form>
+</div></div></header>
+
+<nav><div class="tabs" role="tablist">
+  <a href="#diario" data-v="diario">Diário</a>
+  <a href="#meus-remedios" data-v="meus-remedios">Meus remédios</a>
+  <a href="#remedios" data-v="remedios">O que posso tomar</a>
+  <a href="#historia" data-v="historia">Minha história</a>
+  <span class="sync" id="sync">Carregando…</span>
+</div></nav>
+
+<main class="band" style="padding-top:26px"><div class="wrap">
+
+<section id="v-diario" hidden>
+  <h2 id="dTitle">Como foi ontem?</h2>
+  <p class="lead" id="dLead">Um minuto por dia. Conte como foi o dia de ontem: corpo, humor, comida, rotina. Com o tempo, isso vira um retrato da sua gestação para você e para o seu médico.</p>
+  <div class="dtop"><label id="dDateL" style="flex:0 1 220px">Escolha o dia<input type="date" id="dDate"></label><button type="button" class="btn g cbtn" id="dChartBtn" aria-expanded="false" aria-controls="dChart"><span aria-hidden="true">📈</span> Ver minha evolução</button><span class="hint" id="dCount" style="margin:0 0 12px"></span></div>
+  <div class="dnav" id="dNav"><button type="button" class="arw" id="dPrev" aria-label="Dia anterior">‹</button><div class="days" id="days" aria-label="Dias próximos ao escolhido"></div><button type="button" class="arw" id="dNext" aria-label="Próximo dia">›</button></div>
+  <div class="chart" id="dChart" hidden>
+    <div class="chead"><div class="seg" id="cRange" role="group" aria-label="Período"><button type="button" data-r="7">Semana</button><button type="button" data-r="30">Mês</button><button type="button" data-r="90">3 meses</button><button type="button" data-r="180">6 meses</button></div><span class="hint" id="cInfo" style="margin:0"></span></div>
+    <div class="cgrid" id="cGrid"></div>
+    <details class="ctab panel"><summary>Ver como tabela</summary><div class="tw" id="cTab"></div></details>
+  </div>
+  <div class="two" id="dMain" style="margin-top:16px">
+    <div class="panel">
+      <form id="fdia"><div id="dFields"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" type="submit">Salvar o dia</button><button class="btn g" type="button" id="dCust">Personalizar perguntas</button></div>
+      </form>
+      <div id="dEditor" hidden style="margin-top:20px">
+        <h3>Suas perguntas</h3>
+        <p class="hint">Mude o texto, o tipo, a ordem e as opções (separadas por vírgula). Tire o que não faz sentido e acrescente o que quiser acompanhar.</p>
+        <div id="dEd"></div>
+        <div class="row" style="margin-top:12px"><button class="btn g s" type="button" id="dAdd">+ Nova pergunta</button><button class="btn s" type="button" id="dSaveEd">Salvar perguntas</button><button class="btn g s" type="button" id="dReset">Voltar ao padrão</button></div>
+      </div>
+    </div>
+    <div><h3>Dias registrados</h3><div class="list" id="lDias" style="margin-top:12px"></div></div>
+  </div>
+</section>
+
+<section id="v-remedios">
+  <h2>O que posso tomar?</h2>
+  <p class="lead">Remédios do dia a dia para dor, enjoo, azia, intestino e alergia. Verde pode usar, amarelo só com orientação, vermelho evitar. Tomou algum? Toque em “Tomei” para anotar.</p>
+  <input class="search" id="q" type="search" placeholder="Buscar remédio, marca ou sintoma (ex.: Buscopan, dor de cabeça)" aria-label="Buscar remédio">
+  <div class="chips" id="chips"></div>
+  <div class="chips st" id="st">
+    <button class="chip" data-s="ok" aria-pressed="false">Pode usar</button>
+    <button class="chip" data-s="cu" aria-pressed="false">Só com orientação</button>
+    <button class="chip" data-s="no" aria-pressed="false">Evitar</button>
+  </div>
+  <div id="tip"></div>
+  <div class="grid" id="grid"></div>
+  <div class="alert">
+    <h3>Procure atendimento na hora se houver</h3>
+    <ul>
+      <li>Sangramento vaginal ou perda de líquido</li>
+      <li>Dor abdominal forte ou contrações regulares antes de 37 semanas</li>
+      <li>Febre de 38 °C ou mais</li>
+      <li>Dor de cabeça forte com visão turva ou inchaço súbito</li>
+      <li>Vômitos que não deixam parar nada no estômago</li>
+      <li>Ardência ao urinar com febre ou dor nas costas</li>
+      <li>Bebê mexendo menos ou parado (após ~26 semanas)</li>
+      <li>Inchaço de rosto, lábios ou garganta, ou falta de ar</li>
+    </ul>
+    <p style="margin:12px 0 0"><b>SAMU 192</b></p>
+  </div>
+</section>
+
+<section id="v-meus-remedios" hidden>
+  <h2>Meus remédios</h2>
+  <p class="lead">Tudo o que você toma, anotado num lugar só: os de todo dia (inclusive vitaminas e suplementos) e os que tomou de vez em quando. Leve esta tela nas consultas.</p>
+  <div class="two">
+    <div class="panel">
+      <h3 id="fmedT">Adicionar remédio de uso contínuo</h3>
+      <form id="fmed">
+        <input type="hidden" name="mid">
+        <label>Nome do remédio<input name="nome" required placeholder="ex.: vitamina do pré-natal"></label>
+        <div class="fg">
+          <label>Dose<input name="dose" placeholder="ex.: 1 comprimido"></label>
+          <label>Horário<input name="hora" placeholder="ex.: em jejum, 6h"></label>
+        </div>
+        <label>Para que<input name="motivo"></label>
+        <div class="fg">
+          <label>Desde<input type="date" name="desde"></label>
+          <label>Quem prescreveu<input name="medico"></label>
+        </div>
+        <div class="row"><button class="btn" type="submit">Salvar remédio</button><button class="btn g" type="reset" id="fmedC">Limpar</button></div>
+      </form>
+    </div>
+    <div>
+      <h3>Uso contínuo</h3>
+      <div class="list" id="lmed" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:32px">
+    <div class="panel">
+      <h3>Anotar um remédio que tomei</h3>
+      <form id="fuso">
+        <label>Remédio<input name="nome" required></label>
+        <div class="fg">
+          <label>Quando<input type="datetime-local" name="quando" required></label>
+          <label>Ajudou?<select name="efeito"><option value="">—</option><option>Ajudou</option><option>Ajudou pouco</option><option>Não ajudou</option><option>Passei mal</option></select></label>
+        </div>
+        <label>Por quê<input name="motivo" placeholder="ex.: dor de cabeça"></label>
+        <button class="btn" type="submit">Anotar</button>
+      </form>
+    </div>
+    <div>
+      <h3>Remédios que tomei de vez em quando</h3>
+      <div class="list" id="luso" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="v-historia" hidden>
+  <h2>Minha história</h2>
+  <p class="lead">Seu histórico de saúde, escrito por você. Ele ajuda qualquer profissional que te atender, inclusive numa emergência. Preencha no seu tempo e atualize quando algo mudar.</p>
+  <form class="panel" id="fhist" style="display:grid;gap:14px;max-width:860px">
+    <label>Alergias<textarea name="alergias" placeholder="a remédios, alimentos, látex… ou “nenhuma conhecida”"></textarea></label>
+    <label>Reações que já teve a remédios<textarea name="reacoes" placeholder="ex.: inchaço, manchas, falta de ar — e com qual remédio"></textarea></label>
+    <label>Doenças e condições de saúde<textarea name="doencas"></textarea></label>
+    <label>Cirurgias e internações<textarea name="cirurgias"></textarea></label>
+    <div class="fg">
+      <label>Gestações (contando esta)<input type="number" min="0" name="g"></label>
+      <label>Partos<input type="number" min="0" name="p"></label>
+      <label>Abortos ou perdas<input type="number" min="0" name="a"></label>
+      <label>Tipo sanguíneo<select name="abo"><option value="">—</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option></select></label>
+    </div>
+    <label>Sobre as gestações anteriores<textarea name="gestacoes" placeholder="o que quiser registrar"></textarea></label>
+    <label>Doenças na família<textarea name="familia" placeholder="pressão alta, diabetes, tireoide…"></textarea></label>
+    <label>Vacinas que já tomou nesta gestação<textarea name="vacinas"></textarea></label>
+    <label>Outras informações importantes<textarea name="outros"></textarea></label>
+    <div class="row"><button class="btn" type="submit">Salvar minha história</button><span class="hint" id="hSaved"></span></div>
+  </form>
+</section>
+
+<footer style="margin-top:36px"><p>Minha gestação · versão GitHub. Classificação dos remédios conforme a bula profissional do Whitebook (Afya/PEBMED), consultada em 07/12/2026; orientações e doses usuais de adulto são um resumo para casa e não substituem o obstetra. <span id="privacy"></span></p></footer>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const T0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dd=(a,b)=>Math.round((a-b)/864e5);
+const br=d=>d.toLocaleDateString('pt-BR');
+const brl=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* ---------- armazenamento: aparelho + backup opcional no Google Drive dela ---------- */
+const GID='74684672174-ru92le8auti5pa9hdb51c2c9cu4nivsc.apps.googleusercontent.com';
+const SCOPE='https://www.googleapis.com/auth/drive.file';
+const FOLDER='Minha gestação - backup';
+const BKP='gestacao-backup.json';
+const LS='gestacao_github_v1';
+const K={};
+let tc=null,tok=null,tokExp=0,fid=null,dirty=false,upT=null;
+try{Object.assign(K,JSON.parse(localStorage.getItem(LS))||{})}catch(e){}
+K._del=K._del||{};
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(K))}catch(e){toast('Espaço do aparelho cheio: apague registros antigos.')}};
+const setSync=t=>{$('sync').textContent=t};
+function put(id,data){K[id]=Object.assign({},data,{em:Date.now()});delete K._del[id];refresh();saveLocal();schedBackup();return Promise.resolve()}
+function del(id){delete K[id];K._del[id]=Date.now();refresh();saveLocal();schedBackup()}
+const conectado=()=>!!tok&&Date.now()<tokExp;
+function schedBackup(){dirty=true;clearTimeout(upT);upT=setTimeout(backup,3000)}
+async function api(url,opt={}){const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tok},opt.headers||{})}));
+  if(r.status===401){tok=null;throw new Error('auth')}if(!r.ok)throw new Error('http '+r.status);return r.status===204?null:r.json()}
+async function pasta(){if(fid)return fid;
+  const q=encodeURIComponent(`name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const f=await api('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');
+  if(f.files&&f.files[0])return fid=f.files[0].id;
+  const c=await api('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'})});
+  return fid=c.id}
+async function arquivo(){const p=await pasta();const q=encodeURIComponent(`name='${BKP}' and '${p}' in parents and trashed=false`);
+  const f=await api('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)');return f.files&&f.files[0]?f.files[0].id:null}
+async function backup(){clearTimeout(upT);if(!dirty)return;
+  if(!conectado()){setSync('Salvo neste aparelho · toque em Entrar com Google para o backup');return}
+  dirty=false;setSync('Salvando backup no Drive…');
+  try{const body=JSON.stringify({app:'minha-gestacao',v:4,em:Date.now(),dados:K});const id=await arquivo();
+    if(id){const r=await fetch('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body});if(!r.ok)throw new Error('up')}
+    else{const p=await pasta();const bd='gbk'+Date.now();const meta=JSON.stringify({name:BKP,parents:[p]});
+      const mb=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
+      const r=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'multipart/related; boundary='+bd},body:mb});if(!r.ok)throw new Error('up')}
+    setSync('Backup no Drive às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){dirty=true;setSync(e.message==='auth'?'Toque em Entrar com Google para continuar o backup':'Backup não salvo agora; tentaremos de novo')}}
+async function restaurar(){const id=await arquivo();if(!id)return false;
+  const r=await fetch('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media',{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw new Error('down');
+  const remoto=(await r.json()).dados||{};const RD=remoto._del||{},LD=K._del||{};const D={};
+  for(const k of new Set([...Object.keys(RD),...Object.keys(LD)]))D[k]=Math.max(RD[k]||0,LD[k]||0);
+  const ks=new Set([...Object.keys(K),...Object.keys(remoto)]);ks.delete('_del');
+  for(const k of ks){const l=K[k],rm=remoto[k],le=(l&&l.em)||0,re=(rm&&rm.em)||0;
+    let pick=l;if(rm&&(!l||re>le))pick=rm;
+    const t=D[k]||0;if(t&&t>=Math.max(le,re)){delete K[k];continue}
+    if(pick)K[k]=pick}
+  K._del=D;saveLocal();refresh(true);return true}
+function initGoogle(){if(!window.google||!google.accounts||GID.startsWith('COLE_'))return;
+  tc=google.accounts.oauth2.initTokenClient({client_id:GID,scope:SCOPE,callback:async r=>{
+    if(r.error){setSync('Não foi possível entrar no Google');return}
+    tok=r.access_token;tokExp=Date.now()+((+r.expires_in)||3600)*1000-60000;
+    setSync('Conectado ao Google · sincronizando…');
+    try{await restaurar();dirty=true;await backup()}catch(e){setSync('Conectado, mas não consegui sincronizar agora')}}})}
+$('gconn').onclick=()=>{if(GID.startsWith('COLE_')){toast('Backup ainda não configurado. Veja o passo a passo no README.');return}
+  if(!tc){toast('Carregando o Google… tente de novo em instantes');return}
+  if(conectado()){dirty=true;backup();return}
+  tc.requestAccessToken()};
+window.addEventListener('load',initGoogle);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)backup()});
+addEventListener('pagehide',()=>{backup()});
+setSync('Salvo neste aparelho');
+const P=()=>K.perfil||{};
+const setP=ch=>put('perfil',Object.assign({},P(),ch));
+$('privacy').textContent='Seus registros ficam neste aparelho. Se você conectar o Google, uma cópia também fica numa pasta do seu Drive, só sua.';
+
+/* ---------- capa ---------- */
+function gest(){const p=P(),t=T0();let dum=null,usg=null;
+  if(p.dum){const x=dd(t,pd(p.dum));if(x>=0&&x<=310)dum=x}
+  if(p.usgData&&p.usgSem!==''&&p.usgSem!=null){const x=(+p.usgSem)*7+(+p.usgDias||0)+dd(t,pd(p.usgData));if(x>=0&&x<=310)usg=x}
+  const days=usg??dum,src=usg!=null?'pelo ultrassom':dum!=null?'pela DUM':'';
+  let dpp=null,dsrc='';
+  if(p.dpp){dpp=pd(p.dpp);dsrc='definida no pré-natal'}else if(days!=null){dpp=new Date(t);dpp.setDate(dpp.getDate()+280-days);dsrc='calculada '+src}
+  return{days,src,dum,usg,dpp,dsrc,tri:days==null?0:days<98?1:days<196?2:3}}
+const fw=x=>{const w=Math.floor(x/7),d=x%7;return w+(w===1?' semana':' semanas')+(d?' e '+d+(d>1?' dias':' dia'):'')};
+function cover(){const p=P(),h=new Date().getHours(),nome=p.nome||'Lara';
+  $('hello').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', Mamãe '+nome;
+  const td=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('today').textContent='Hoje é '+td;
+  if(p.nasc){const n=pd(p.nasc),t=new Date();let a=t.getFullYear()-n.getFullYear();if(t.getMonth()<n.getMonth()||(t.getMonth()===n.getMonth()&&t.getDate()<n.getDate()))a--;$('fAge').textContent=a+' anos';$('fAgeS').textContent='nascida em '+br(n)}
+  else{$('fAge').textContent='—';$('fAgeS').textContent='informe sua data de nascimento'}
+  const g=gest();
+  $('fIg').textContent=g.days!=null?fw(g.days):'—';
+  $('fIgS').textContent=g.days!=null?g.tri+'º trimestre · '+g.src:'informe a DUM ou o ultrassom';
+  $('fDpp').textContent=g.dpp?br(g.dpp):'—';$('fDppS').textContent=g.dsrc;
+  const parts=[];if(g.dum!=null)parts.push('Pela DUM: '+fw(g.dum));if(g.usg!=null)parts.push('Pelo ultrassom: '+fw(g.usg));
+  $('gcalc').textContent=parts.join(' · ');
+  ring(g)}
+function ring(g){const R=80,C=2*Math.PI*R,f=Math.min((g.days||0)/280,1);
+  const arc=(a,b,c,w)=>`<circle cx="100" cy="100" r="${R}" fill="none" style="stroke:${c}" stroke-width="${w}" stroke-dasharray="${C*(b-a)-3} ${C}" stroke-dashoffset="${-C*a}" transform="rotate(-90 100 100)"/>`;
+  $('ring').innerHTML=arc(0,.35,'var(--line)',14)+arc(.35,.7,'var(--line)',14)+arc(.7,1,'var(--line)',14)+
+  (f>0?`<circle cx="100" cy="100" r="${R}" fill="none" style="stroke:var(--a2)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 100 100)"/>`:'')+
+  `<text x="100" y="98" text-anchor="middle" font-size="46" font-weight="700" style="fill:var(--ink)">${g.days!=null?Math.floor(g.days/7):'?'}</text><text x="100" y="124" text-anchor="middle" font-size="14" style="fill:var(--mut);font-family:Figtree,sans-serif">de 40 semanas</text>`}
+$('gbtn').onclick=()=>{const pn=$('gpanel'),o=pn.hidden;pn.hidden=!o;$('gbtn').setAttribute('aria-expanded',o);if(o)fillForm('gpanel',P())};
+function fillForm(id,o){const f=$(id);for(const el of f.elements)if(el.name&&el.name!=='mid')el.value=o[el.name]??''}
+const formObj=f=>{const o={};for(const el of f.elements)if(el.name)o[el.name]=el.value.trim();return o};
+$('gpanel').onsubmit=e=>{e.preventDefault();setP(formObj(e.target));toast('Dados da gestação salvos');$('gpanel').hidden=true;$('gbtn').setAttribute('aria-expanded','false')};
+
+/* ---------- abas ---------- */
+const V=['diario','meus-remedios','remedios','historia'];
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'diario';
+  V.forEach(x=>{$('v-'+x).hidden=x!==v});document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>setTimeout(route)));
+addEventListener('hashchange',route);
+
+/* ---------- O que posso tomar ---------- */
+const S={ok:'Pode usar',cu:'Só com orientação',no:'Evitar'};
+const SY=[['dor','Dor'],['febre','Febre'],['cabeca','Dor de cabeça'],['colica','Cólica'],['enjoo','Enjoo e vômito'],['azia','Azia'],['gases','Gases'],['intestino','Intestino preso'],['diarreia','Diarreia'],['alergia','Alergia'],['nariz','Nariz e gripe'],['fungo','Candidíase'],['infeccao','Infecção (com receita)']];
+const TIP={dor:'Primeira escolha: paracetamol. Compressa morna e alongamento ajudam em dor lombar e muscular.',febre:'Paracetamol e bastante líquido. Febre de 38 °C ou mais na gestação: avisar o médico no mesmo dia.',cabeca:'Paracetamol, água, refeições regulares e descanso no escuro. Dor forte com visão turva ou inchaço: atendimento imediato.',colica:'Buscopan simples pode. Buscopan Composto não: ele tem dipirona. Cólica forte ou com sangramento: procurar atendimento.',enjoo:'Comer pouco e várias vezes, biscoito seco ao acordar, gengibre, evitar cheiros fortes. Remédio se isso não bastar.',azia:'Refeições menores, não deitar logo após comer, cabeceira elevada, menos café, fritura e chocolate.',gases:'Comer devagar, evitar refrigerante e alimentos fermentativos.',intestino:'Água, fibras (frutas, aveia, linhaça) e caminhada. Suplemento de ferro costuma prender o intestino.',diarreia:'Hidratação oral primeiro. Com febre, sangue ou mais de 2 dias: procurar o médico.',alergia:'Loratadina e cetirizina são as preferidas na gestação.',nariz:'Soro fisiológico à vontade, vapor, mel para tosse. Evitar descongestionantes sem orientação.',fungo:'Tratamento vaginal é o preferido. Evitar comprimidos antifúngicos.',infeccao:'Antibióticos só com receita. Estes são os que o médico costuma usar com segurança na gestação.'};
+// [nome, marcas, para, sintomas, gestação, lactação, status, orientação, dose, ajustes por trimestre]
+const M=[
+['Paracetamol','Tylenol, Tyflen, Dorfen','Dor e febre',['dor','febre','cabeca'],'B (oral)','Liberado','ok','Pode usar. É o analgésico de primeira escolha em toda a gestação, na menor dose e pelo menor tempo.','500 a 750 mg até de 6/6 h; não passar de 3 g por dia sem orientação.'],
+['Dipirona','Novalgina, Anador; também no Dorflex e na Neosaldina','Dor e febre',['dor','febre','cabeca','colica'],'D; o fabricante contraindica','Contraindicado','no','Não pode. Evitar na gestação, inclusive em remédios combinados que contenham dipirona.'],
+['Buscopan simples','butilbrometo de escopolamina','Cólica',['colica','dor'],'B','Uso não recomendado','ok','Pode usar para cólica. Se a cólica for forte, não passar ou vier com sangramento, procure atendimento.','10 mg até 3 a 5 vezes ao dia.'],
+['Buscopan Composto','escopolamina + dipirona','Cólica',['colica','dor'],'D (pela dipirona)','Contraindicado','no','Não pode: tem dipirona na fórmula. Para cólica, use o Buscopan simples.'],
+['Ibuprofeno','Advil, Alivium','Dor e inflamação',['dor','febre','cabeca'],'B (1º e 2º tri) · D (3º tri)','Liberado','no','Evitar. Anti-inflamatórios são evitados a partir de ~20 semanas e não são analgésico de escolha antes disso.'],
+['Diclofenaco','Cataflam, Voltaren','Dor e inflamação',['dor','colica'],'C (até 30 sem) · D (depois)','Uso não recomendado','no','Evitar.'],
+['Nimesulida','Nisulid','Dor e inflamação',['dor','febre'],'C; o fabricante contraindica','Contraindicado','no','Evitar.'],
+['Naproxeno','Flanax','Dor e inflamação',['dor','colica'],'D','Uso não recomendado','no','Evitar.'],
+['Cetoprofeno','Profenid','Dor e inflamação',['dor'],'C ou D · contraindicado no 3º tri','Contraindicado','no','Evitar.'],
+['Ácido acetilsalicílico (AAS)','Aspirina','Dor e febre',['dor','febre','cabeca'],'C (1º e 2º tri) · contraindicado no 3º','Uso não recomendado','no','Não usar como analgésico. AAS em dose baixa só se o obstetra prescrever.'],
+['Dimenidrinato','Dramin, Dramin B6','Enjoo e vômito',['enjoo'],'B','Liberado','ok','Pode usar. Dá sono: cuidado ao dirigir.','50 a 100 mg até de 6/6 h; máximo 400 mg por dia.'],
+['Meclizina','Meclin','Enjoo e vômito',['enjoo'],'A','Baixo risco','ok','Pode usar. É o remédio de enjoo com melhor classificação. Pode dar sono.','25 a 50 mg por dia.'],
+['Piridoxina (vitamina B6)','B6; também no Dramin B6','Enjoo leve',['enjoo'],'B','Liberado','ok','Pode usar, sozinha ou junto com o remédio de enjoo.','10 a 25 mg de 8/8 h.'],
+['Hidróxido de alumínio','Pepsamar','Azia',['azia'],'C','Liberado','ok','Antiácido para uso ocasional. Pode prender o intestino. Tome longe de outros remédios.','Conforme a bula, após as refeições.'],
+['Hidróxido de magnésio','Leite de Magnésia','Azia e intestino preso',['azia','intestino'],'Risco não determinado','Liberado','ok','Uso ocasional; tem efeito laxativo. Tome longe de outros remédios.','Conforme a bula.'],
+['Omeprazol','Losec','Azia e refluxo',['azia'],'C','Avaliar','cu','Quando a azia não melhora com medidas e antiácido, com orientação médica.'],
+['Simeticona','Luftal','Gases',['gases'],'C (não absorvida)','Liberado','ok','Pode usar. Não é absorvida pelo intestino.','40 a 125 mg após as refeições, até 4 vezes ao dia.'],
+['Psyllium','Metamucil','Intestino preso',['intestino'],'B','Liberado','ok','Pode usar. Fibra: primeira opção para constipação. Tomar com bastante água.','1 dose (5 g) 1 a 3 vezes ao dia com um copo de água.'],
+['Lactulose','Lactulona','Intestino preso',['intestino'],'C (pouco absorvida)','Liberado','ok','Pode usar. Laxativo suave, muito usado na gestação.','15 a 30 ml por dia.'],
+['Macrogol','Muvinlax','Intestino preso',['intestino'],'Risco não determinado','Liberado','ok','Pode usar. Eficaz e bem tolerado.','1 sachê por dia diluído em água.'],
+['Bisacodil','Dulcolax','Intestino preso',['intestino'],'B','Liberado','cu','Só de vez em quando, se fibras e lactulose não resolverem.'],
+['Óleo mineral','Nujol','Intestino preso',['intestino'],'Contraindicado','Não recomendado','no','Evitar: atrapalha a absorção de vitaminas.'],
+['Loperamida','Imosec','Diarreia',['diarreia'],'B','Contraindicado','cu','Primeiro hidratação. Só com orientação, nunca com febre ou sangue nas fezes.'],
+['Loratadina','Claritin','Alergia e rinite',['alergia','nariz'],'B','Excreção no leite incerta','ok','Pode usar. Antialérgico preferido na gestação; quase não dá sono.','10 mg uma vez ao dia.'],
+['Cetirizina','Zyrtec','Alergia e rinite',['alergia','nariz'],'B','Uso com cautela','ok','Pode usar. Pode dar um pouco de sono.','10 mg uma vez ao dia.'],
+['Fexofenadina','Allegra','Alergia e rinite',['alergia','nariz'],'B','Liberado','cu','Segunda opção, se loratadina e cetirizina não servirem.'],
+['Dexclorfeniramina','Polaramine','Alergia e coceira',['alergia'],'B · não recomendado no 3º tri','Baixo risco','cu','Dá bastante sono. Prefira loratadina.','',{3:['no','No 3º trimestre o Whitebook não recomenda: evitar.']}],
+['Soro fisiológico nasal','soro 0,9%','Nariz entupido',['nariz'],'C (bula do cloreto de sódio)','Liberado','ok','Pode usar à vontade. A lavagem nasal é segura; a categoria se refere ao cloreto de sódio em geral.','Jatos ou gotas várias vezes ao dia.'],
+['Miconazol creme vaginal','Gyno-Daktarin','Candidíase',['fungo'],'C','Liberado','ok','O tratamento local é o preferido na gestação. Confirme o diagnóstico com o médico.','Conforme a bula (em geral 7 dias).'],
+['Clotrimazol creme','Canesten','Candidíase',['fungo'],'Não recomendado no 1º tri · B (2º e 3º)','Liberado','ok','Tratamento local a partir do 2º trimestre.','Conforme a bula.',{1:['cu','No 1º trimestre o Whitebook não recomenda: fale com o médico antes.']}],
+['Nistatina creme','Micostatin','Candidíase',['fungo'],'C (pouco absorvida)','Liberado','ok','Uso local, pouca absorção.','Conforme a bula.'],
+['Fluconazol comprimido','Zoltec','Candidíase',['fungo'],'C','Contraindicado','no','Evitar a forma em comprimido. Prefira o creme vaginal.'],
+['Amoxicilina','Amoxil','Infecções',['infeccao'],'B','Liberado','cu','Segura na gestação quando o médico receita.'],
+['Cefalexina','Keflex','Infecção urinária e de pele',['infeccao'],'B','Liberado','cu','Muito usada para infecção urinária na gestação, com receita.'],
+['Fosfomicina','Monuril','Infecção urinária',['infeccao'],'B','Liberado','cu','Dose única para infecção urinária, com receita.'],
+['Nitrofurantoína','Macrodantina','Infecção urinária',['infeccao'],'B','Não recomendado','cu','Com receita; costuma ser evitada perto do parto.','',{3:['no','Evitada no fim da gestação (a partir de ~37 semanas).']}],
+['Azitromicina','Zitromax','Infecções',['infeccao'],'B','Avaliar','cu','Segura quando o médico receita.']
+];
+const st={q:'',sy:'',f:new Set()};
+$('chips').innerHTML=SY.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
+const eff=x=>{const t=gest().tri,o=x[9]&&t&&x[9][t];return o?{s:o[0],n:o[1],t}:{s:x[6]}};
+function meds(){const q=norm(st.q.trim()),ord={ok:0,cu:1,no:2};const syl=q?SY.filter(s=>norm(s[1]).includes(q)).map(s=>s[0]):[];
+  const L=M.map((x,i)=>[x,i]).filter(([x])=>(!st.sy||x[3].includes(st.sy))&&(!st.f.size||st.f.has(eff(x).s))&&(!q||norm(x[0]+' '+x[1]+' '+x[2]).includes(q)||x[3].some(s=>syl.includes(s)))).sort((a,b)=>ord[eff(a[0]).s]-ord[eff(b[0]).s]);
+  $('grid').innerHTML=L.length?L.map(([x,i])=>{const e=eff(x);return `<article class="card ${e.s}"><div class="lab"><span>${S[e.s]}</span><small>${esc(x[2])}</small></div><div class="bd">
+  <div><h3>${esc(x[0])}</h3><div class="br">${esc(x[1])}</div></div>
+  <dl><dt>Gestação</dt><dd>${esc(x[4])}</dd><dt>Amamentação</dt><dd>${esc(x[5])}</dd></dl>
+  ${e.n?`<div class="pa"><b>${e.t}º trimestre:</b> ${esc(e.n)}</div>`:''}
+  <div>${esc(x[7])}</div>${x[8]?`<div class="dose"><b>Dose usual:</b> ${esc(x[8])}</div>`:''}
+  ${e.s!=='no'?`<button class="btn g s" data-tomei="${i}">Tomei</button>`:''}</div></article>`}).join(''):'<div class="empty">Nada encontrado. Tente o nome do princípio ativo ou um sintoma.</div>';
+  $('tip').innerHTML=st.sy?`<p class="tip"><b>${esc(SY.find(s=>s[0]===st.sy)[1])}:</b> ${esc(TIP[st.sy])}</p>`:'';
+  document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st.sy));
+  document.querySelectorAll('#st .chip').forEach(b=>b.setAttribute('aria-pressed',st.f.has(b.dataset.s)))}
+$('q').addEventListener('input',e=>{st.q=e.target.value;meds()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.sy=st.sy===b.dataset.k?'':b.dataset.k;meds()});
+$('st').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;st.f.has(s)?st.f.delete(s):st.f.add(s);meds()});
+const nowL=()=>{const d=new Date();return ymd(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-tomei]');if(!b)return;const x=M[+b.dataset.tomei];
+  put('uso_'+Date.now(),{nome:x[0],quando:nowL(),motivo:x[2],efeito:''});toast('Anotado em Meus remédios. Depois conte no diário se ajudou.')});
+
+/* ---------- Meus remédios ---------- */
+const ofType=p=>Object.keys(K).filter(k=>k.startsWith(p)).map(k=>[k,K[k]]);
+let armed='';
+function confirmDel(btn,id){if(armed===id){del(id);armed='';toast('Apagado')}else{armed=id;btn.textContent='Toque de novo para apagar';setTimeout(()=>{if(armed===id){armed='';btn.textContent='Apagar'}},4000)}}
+function myMeds(){const L=ofType('med_').sort((a,b)=>(b[1].ativo!==false)-(a[1].ativo!==false)||String(a[1].nome).localeCompare(b[1].nome));
+  $('lmed').innerHTML=L.length?L.map(([k,m])=>`<div class="item${m.ativo===false?' off':''}"><div class="t">${esc(m.nome)}${m.ativo===false?' · parei':''}</div>
+  <div class="m">${esc([m.dose,m.hora].filter(Boolean).join(' · '))}</div>
+  <div class="m">${esc([m.motivo&&'Para '+m.motivo,m.desde&&'desde '+br(pd(m.desde)),m.medico&&'por '+m.medico].filter(Boolean).join(' · '))}</div>
+  <div class="row"><button class="btn g s" data-ed="${k}">Editar</button><button class="btn g s" data-tg="${k}">${m.ativo===false?'Voltei a tomar':'Parei de tomar'}</button><button class="btn d s" data-del="${k}">Apagar</button></div></div>`).join('')
+  :'<div class="empty">Nenhum remédio anotado ainda. Comece pelo que você toma todo dia, inclusive vitaminas.</div>';
+  const U=ofType('uso_').sort((a,b)=>String(b[1].quando).localeCompare(a[1].quando));
+  $('luso').innerHTML=U.length?U.map(([k,m])=>{const d=m.quando?new Date(m.quando):null;return `<div class="item"><div class="t">${esc(m.nome)}</div>
+  <div class="m">${d&&!isNaN(d)?esc(d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})):''}${m.motivo?' · '+esc(m.motivo):''}${m.efeito?' · '+esc(m.efeito):''}</div>
+  <div class="row"><button class="btn d s" data-del="${k}">Apagar</button></div></div>`}).join(''):'<div class="empty">Nada anotado. Toque em “Tomei” num remédio ou use o formulário.</div>'}
+$('fmed').onsubmit=e=>{e.preventDefault();const o=formObj(e.target),id=o.mid||'med_'+Date.now();delete o.mid;o.ativo=(K[id]||{}).ativo!==false;put(id,o);e.target.reset();e.target.elements.mid.value='';$('fmedT').textContent='Adicionar remédio de uso contínuo';toast('Remédio salvo')};
+$('fmed').addEventListener('reset',()=>{$('fmed').elements.mid.value='';$('fmedT').textContent='Adicionar remédio de uso contínuo'});
+$('fuso').onsubmit=e=>{e.preventDefault();put('uso_'+Date.now(),formObj(e.target));e.target.reset();e.target.quando.value=nowL();toast('Anotado')};
+$('fuso').quando.value=nowL();
+$('v-meus-remedios').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ed){const m=K[b.dataset.ed];fillForm('fmed',m);$('fmed').elements.mid.value=b.dataset.ed;$('fmedT').textContent='Editar '+m.nome;$('fmed').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(b.dataset.tg){const m=Object.assign({},K[b.dataset.tg]);m.ativo=m.ativo===false;put(b.dataset.tg,m)}
+  if(b.dataset.del)confirmDel(b,b.dataset.del)});
+
+/* ---------- Diário ---------- */
+const DEF=[
+{id:'humor',q:'Como você se sentiu?',t:'escala',o:['😢 Triste','🙁 Pra baixo','😐 Mais ou menos','🙂 Contente','😄 Feliz']},
+{id:'bem',q:'Como seu corpo esteve?',t:'escala',o:['🤢 Mal','😣 Desconfortável','😐 Normal','😌 Bem','😊 Muito bem']},
+{id:'energia',q:'Sua disposição',t:'escala',o:['😴 Muito baixa','🥱 Baixa','😐 Média','😃 Boa','🤩 Ótima']},
+{id:'sintomas',q:'Algum sintoma físico?',t:'texto',ph:'Enjoo, azia, dor, inchaço, sangramento… escreva o que sentiu'},
+{id:'remedio',q:'Tomou algum remédio a mais?',t:'texto',ph:'Qual, quanto e por quê'},
+{id:'notas',q:'Alguma outra coisa?',t:'texto',ph:'Rotina, comida, sono, consultas, o que quiser lembrar'}];
+const SC=f=>[0,1,2,3,4].map(i=>{const s=String((f.o||[])[i]||'').trim(),m=s.match(/^(\S+)\s+(.*)$/);return m&&!/\p{L}|\d/u.test(m[1])?{e:m[1],l:m[2]}:{e:String(i+1),l:s}});
+const TY={chips:'Opções',escala:'Escala 1 a 5',simnao:'Sim ou não',texto:'Texto livre'};
+const fields=()=>(K.campos&&Array.isArray(K.campos.list)&&K.campos.list.length)?K.campos.list:DEF;
+const yest=()=>{const d=T0();d.setDate(d.getDate()-1);return ymd(d)};
+let dDirty=false,dSig='';
+$('dDate').value=yest();$('dDate').max=ymd(T0());
+function dHead(){const d=pd($('dDate').value),t=T0(),diff=dd(t,d);
+  $('dTitle').textContent=diff===1?'Como foi ontem?':diff===0?'Como está sendo hoje?':'Como foi '+brl(d)+'?';}
+function dForm(){const v=(K['dia_'+$('dDate').value]||{}).v||{};
+  $('dFields').innerHTML=fields().map(f=>{const x=v[f.id];let h='';
+    if(f.t==='chips')h=`<div class="chips w">${(f.o||[]).map(o=>`<button type="button" class="chip" data-m="${esc(f.id)}" data-o="${esc(o)}" aria-pressed="${Array.isArray(x)&&x.includes(o)}">${esc(o)}</button>`).join('')}</div>`;
+    else if(f.t==='escala')h=`<div class="emo" role="group" aria-label="${esc(f.q)}">${SC(f).map((s,i)=>`<button type="button" data-s1="${esc(f.id)}" data-n="${i+1}" aria-pressed="${x===i+1}" aria-label="${i+1} de 5${s.l?': '+esc(s.l):''}"><span aria-hidden="true">${esc(s.e)}</span><small>${esc(s.l)}</small></button>`).join('')}</div>`;
+    else if(f.t==='simnao')h=`<div class="chips w">${['Não','Sim'].map(o=>`<button type="button" class="chip" data-yn="${esc(f.id)}" data-o="${o}" aria-pressed="${x&&x.r===o}">${o}</button>`).join('')}</div><textarea data-ynd="${esc(f.id)}" aria-label="Detalhes" placeholder="Se sim, conte o que aconteceu" style="width:100%;margin-top:8px">${esc(x&&x.d||'')}</textarea>`;
+    else h=`<textarea data-tx="${esc(f.id)}" aria-label="${esc(f.q)}" placeholder="${esc(f.ph||'Escreva aqui')}" style="width:100%;margin-top:8px">${esc(typeof x==='string'?x:'')}</textarea>`;
+    return `<div class="fld"><div class="q">${esc(f.q)}</div>${h}</div>`}).join('');dDirty=false}
+$('dFields').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dDirty=true;
+  if(b.dataset.m)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  if(b.dataset.s1||b.dataset.yn){const on=b.getAttribute('aria-pressed')==='true';b.parentNode.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',!on)}});
+$('dFields').addEventListener('input',()=>{dDirty=true});
+$('fdia').onsubmit=e=>{e.preventDefault();const v={},F=$('dFields');
+  fields().forEach(f=>{const sel=a=>[...F.querySelectorAll(`[${a}]`)].filter(b=>b.getAttribute(a)===f.id);
+    if(f.t==='chips')v[f.id]=sel('data-m').filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.o);
+    else if(f.t==='escala'){const b=sel('data-s1').find(b=>b.getAttribute('aria-pressed')==='true');v[f.id]=b?+b.dataset.n:null}
+    else if(f.t==='simnao'){const b=sel('data-yn').find(b=>b.getAttribute('aria-pressed')==='true');v[f.id]={r:b?b.dataset.o:'',d:(sel('data-ynd')[0]||{}).value||''}}
+    else v[f.id]=(sel('data-tx')[0]||{}).value||''});
+  const d=$('dDate').value;put('dia_'+d,{data:d,v,em:Date.now()});dDirty=false;toast('Dia '+br(pd(d))+' salvo. Obrigada por registrar!')};
+$('dDate').addEventListener('change',()=>{if(!$('dDate').value)$('dDate').value=yest();dHead();dForm();diary()});
+function summary(e){const out=[];fields().forEach(f=>{const x=e.v&&e.v[f.id];if(x==null||x===''||(Array.isArray(x)&&!x.length))return;
+  if(f.t==='chips'){if(Array.isArray(x))out.push(x.join(', '))}else if(f.t==='escala'){if(typeof x==='number'&&x>=1&&x<=5){const s=SC(f)[x-1];out.push(s.e+' '+(s.l||x+'/5'))}}else if(f.t==='simnao'){if(x.r==='Sim')out.push(f.q.replace('?','')+': '+(x.d||'sim'))}else out.push(x)});return out.join(' · ')}
+function diary(){const t=T0(),sel=$('dDate').value,s=pd(sel);let h='';
+  for(let i=-1;i<=2;i++){const d=new Date(s);d.setDate(d.getDate()+i);const k=ymd(d),fut=d>t,df=dd(t,d);
+    const tag=df===0?'hoje':df===1?'ontem':d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+    h+=`<button class="day${K['dia_'+k]?' f':''}${k===sel?' sel':''}" data-d="${k}" ${fut?'disabled':''} aria-pressed="${k===sel}" aria-label="${br(d)}${K['dia_'+k]?', registrado':''}"><span>${d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','').slice(0,3)}</span><b>${d.getDate()}</b><i>${tag}</i></button>`}
+  $('days').innerHTML=h;{const n=new Date(s);n.setDate(n.getDate()+1);$('dNext').disabled=n>t}
+  const E=ofType('dia_').sort((a,b)=>b[0].localeCompare(a[0]));
+  $('dCount').textContent=E.length?E.length+(E.length>1?' dias registrados':' dia registrado'):'Nenhum dia registrado ainda';
+  $('lDias').innerHTML=E.length?E.slice(0,60).map(([k,e])=>`<div class="item"><div class="t">${esc(brl(pd(e.data)))}</div><div class="m">${esc(summary(e)||'sem respostas')}</div><div class="row"><button class="btn g s" data-open="${esc(e.data)}">Abrir</button><button class="btn d s" data-del="${k}">Apagar</button></div></div>`).join(''):'<div class="empty">Seu primeiro registro aparece aqui. Que tal começar por ontem?</div>'}
+function goDay(k){$('dDate').value=k;dHead();dForm();diary()}
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;goDay(b.dataset.d)});
+const shift=n=>{const d=pd($('dDate').value);d.setDate(d.getDate()+n);if(d<=T0())goDay(ymd(d))};
+$('dPrev').onclick=()=>shift(-1);$('dNext').onclick=()=>shift(1);
+$('lDias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open){$('dDate').value=b.dataset.open;dHead();dForm();diary();$('fdia').scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.del)confirmDel(b,b.dataset.del)});
+/* personalizar */
+let ED=[];
+function edRender(){$('dEd').innerHTML=ED.map((f,i)=>`<div class="ed" data-i="${i}">
+  <input data-k="q" value="${esc(f.q)}" aria-label="Pergunta">
+  <select data-k="t" aria-label="Tipo">${Object.entries(TY).map(([k,l])=>`<option value="${k}"${f.t===k?' selected':''}>${l}</option>`).join('')}</select>
+  <input data-k="o" value="${esc((f.o||[]).join(', '))}" aria-label="Opções" placeholder="${f.t==='chips'?'opções separadas por vírgula':f.t==='escala'?'emoji e rótulo do 1 ao 5, ex.: 😢 Triste, …, 😄 Feliz':'sem opções'}" ${f.t==='chips'||f.t==='escala'?'':'disabled'}>
+  <span class="row"><button type="button" class="btn g s" data-a="up" aria-label="Subir">↑</button><button type="button" class="btn g s" data-a="dn" aria-label="Descer">↓</button><button type="button" class="btn d s" data-a="rm" aria-label="Remover">✕</button></span></div>`).join('')}
+$('dCust').onclick=()=>{const ed=$('dEditor');ed.hidden=!ed.hidden;if(!ed.hidden){ED=fields().map(f=>({...f,o:[...(f.o||[])]}));edRender()}};
+$('dEd').addEventListener('input',e=>{const r=e.target.closest('.ed');if(!r)return;const f=ED[+r.dataset.i],k=e.target.dataset.k;
+  if(k==='o')f.o=e.target.value.split(',').map(s=>s.trim()).filter(Boolean);else f[k]=e.target.value;if(k==='t')edRender()});
+$('dEd').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.ed').dataset.i;
+  if(b.dataset.a==='rm')ED.splice(i,1);if(b.dataset.a==='up'&&i>0)[ED[i-1],ED[i]]=[ED[i],ED[i-1]];if(b.dataset.a==='dn'&&i<ED.length-1)[ED[i+1],ED[i]]=[ED[i],ED[i+1]];edRender()});
+$('dAdd').onclick=()=>{ED.push({id:'c'+Date.now(),q:'Nova pergunta',t:'texto',o:[]});edRender()};
+$('dSaveEd').onclick=()=>{const L=ED.filter(f=>f.q.trim()).map(f=>({id:f.id,q:f.q.trim(),t:f.t,o:f.t==='chips'||f.t==='escala'?f.o:[],...(f.ph?{ph:f.ph}:{})}));
+  if(!L.length){toast('Deixe pelo menos uma pergunta');return}put('campos',{list:L});$('dEditor').hidden=true;toast('Perguntas salvas')};
+$('dReset').onclick=()=>{ED=DEF.map(f=>({...f,o:[...(f.o||[])]}));edRender()};
+
+/* ---------- Minha história ---------- */
+let hDirty=false;
+$('fhist').addEventListener('input',()=>{hDirty=true});
+$('fhist').onsubmit=e=>{e.preventDefault();setP({hist:formObj(e.target)});hDirty=false;$('hSaved').textContent='Salvo';toast('Sua história foi salva')};
+
+
+/* ---------- cores ---------- */
+const PAL={
+lagoa:['Lagoa','#0f6b66','#5fd4c8','#d9482c','#ff8a6e',['#9fe3d8','#ffc9b8','#bfe0ff'],['#0f4f4a','#5a2a22','#1c3150']],
+rosa:['Rosa','#a8285f','#ff8cc0','#6f45c8','#b99bff',['#ffc2dc','#e4d0ff','#ffe1c4'],['#4d1631','#2e1f52','#4a2c18']],
+lavanda:['Lavanda','#5638c0','#b3a2ff','#c03c74','#ff8fb8',['#d6ccff','#c9e8ff','#ffd6ea'],['#2a2160','#13324a','#4a1a33']],
+pessego:['Pêssego','#a8401a','#ffa27a','#b0306a','#ff8fb0',['#ffd3b0','#ffe9a6','#ffc6cf'],['#4f2412','#4a3a10','#4d1a24']],
+ceu:['Céu','#1d58b4','#8ab8ff','#0e7f70','#5fd4c0',['#bcd9ff','#c4f1ec','#e3d6ff'],['#14305e','#0e3d38','#2c2257']],
+salvia:['Sálvia','#3b6a2c','#a8d98f','#ad5a14','#f0a868',['#cfe8c0','#f3e6b5','#cde6e0'],['#1f3a18','#463a12','#173a34']]};
+const TK='gestacao_tema';
+const tLocal=()=>{try{return JSON.parse(localStorage.getItem(TK))||{}}catch(e){return{}}};
+const tCur=()=>Object.assign({p:'lagoa',m:'auto'},tLocal(),P().tema||{});
+function applyTheme(){const t=tCur(),c=PAL[t.p]||PAL.lagoa,r=document.documentElement.style,ld=(x,y)=>`light-dark(${x},${y})`;
+  r.setProperty('--a',ld(c[1],c[2]));r.setProperty('--a2',ld(c[3],c[4]));
+  ['--b1','--b2','--b3'].forEach((v,i)=>r.setProperty(v,ld(c[5][i],c[6][i])));
+  if(t.m==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t.m;
+  $('sw').innerHTML=Object.entries(PAL).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${k===t.p}"><i style="background:radial-gradient(circle at 30% 30%,${v[5][0]},transparent 60%),radial-gradient(circle at 75% 70%,${v[5][1]},transparent 60%),${v[1]}"></i>${v[0]}</button>`).join('');
+  $('smode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===t.m))}
+function setTheme(ch){const t=Object.assign(tCur(),ch);try{localStorage.setItem(TK,JSON.stringify(t))}catch(e){}
+  setP({tema:t});applyTheme()}
+$('tbtn').onclick=e=>{e.stopPropagation();const o=$('tpop').hidden;$('tpop').hidden=!o;$('tbtn').setAttribute('aria-expanded',o)};
+$('tpop').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.dataset.p)setTheme({p:b.dataset.p});if(b.dataset.m)setTheme({m:b.dataset.m})});
+document.addEventListener('click',()=>{if(!$('tpop').hidden){$('tpop').hidden=true;$('tbtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tpop').hidden){$('tpop').hidden=true;$('tbtn').setAttribute('aria-expanded','false');$('tbtn').focus()}});
+applyTheme();
+
+/* ---------- evolução do diário ---------- */
+let chartOn=false,cR=30;
+const num=x=>typeof x==='number'&&x>=1&&x<=5;
+const fmt1=x=>x.toFixed(1).replace('.',',');
+function cData(n){const t=T0(),days=[];for(let i=n-1;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i);days.push(d)}return days}
+function buckets(f,n){const days=cData(n),val=d=>{const e=K['dia_'+ymd(d)];const x=e&&e.v&&e.v[f.id];return num(x)?x:null};
+  if(n<=31)return days.map(d=>({d,v:val(d),lab:brl(d),xl:n<=7?d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''):pad(d.getDate())+'/'+pad(d.getMonth()+1)}));
+  const out=[];for(let i=days.length;i>0;i-=7){const g=days.slice(Math.max(0,i-7),i),vs=g.map(val).filter(x=>x!=null);
+    out.unshift({d:g[0],v:vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null,lab:'semana de '+br(g[0]).slice(0,5)+' a '+br(g[g.length-1]).slice(0,5)+(vs.length?' · '+vs.length+(vs.length>1?' dias':' dia'):''),xl:pad(g[0].getDate())+'/'+pad(g[0].getMonth()+1)})}return out}
+function avgRange(f,from,n){const t=T0(),vs=[];for(let i=from;i<from+n;i++){const d=new Date(t);d.setDate(d.getDate()-i);const e=K['dia_'+ymd(d)],x=e&&e.v&&e.v[f.id];if(num(x))vs.push(x)}return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null}
+function cSvg(f,B,W){const H=180,L=40,Rr=12,Tp=14,Bt=28,iw=W-L-Rr,ih=H-Tp-Bt,sc=SC(f),n=B.length;
+  const X=i=>L+(n===1?iw/2:i*iw/(n-1)),Y=v=>Tp+(5-v)/4*ih;let g='';
+  for(let v=1;v<=5;v++)g+=`<line class="grid-l" x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-10}" y="${Y(v)+6}" text-anchor="end" font-size="17">${esc(sc[v-1].e)}</text>`;
+  const step=Math.max(1,Math.ceil(n/(W<480?5:8)));B.forEach((b,i)=>{if(i%step===0||i===n-1&&n<=8)g+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(b.xl)}</text>`});
+  let segs=[],cur=[];B.forEach((b,i)=>{if(b.v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push([X(i),Y(b.v)])});if(cur.length)segs.push(cur);
+  segs.forEach(sg=>{if(sg.length>1){g+=`<path class="ar" d="M${sg[0][0]},${Y(1)}L${sg.map(p=>p.join(',')).join('L')}L${sg[sg.length-1][0]},${Y(1)}Z"/><path class="ln" d="M${sg.map(p=>p.join(',')).join('L')}"/>`}});
+  B.forEach((b,i)=>{if(b.v!=null)g+=`<circle class="dot" cx="${X(i)}" cy="${Y(b.v)}" r="${n>40?3.5:4.5}"/>`});
+  g+=`<line class="xh" id="xh-${esc(f.id)}" y1="${Tp}" y2="${Tp+ih}" visibility="hidden"/><rect x="${L}" y="0" width="${iw}" height="${H}" fill="transparent" data-hit="${esc(f.id)}"/>`;
+  return{svg:`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(f.q)}: gráfico de 1 a 5">${g}</svg>`,X,Y,L,iw,n}}
+const CH={};
+function chartRender(){if(!chartOn)return;const F=fields().filter(f=>f.t==='escala');
+  document.querySelectorAll('#cRange button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===cR));
+  const reg=cData(cR).filter(d=>K['dia_'+ymd(d)]).length;
+  $('cInfo').textContent=`Você registrou ${reg} de ${cR} dias neste período`+(cR>31?' · cada ponto é a média da semana':'');
+  if(!F.length){$('cGrid').innerHTML='<div class="empty">Nenhuma pergunta de escala de 1 a 5. Crie uma em “Personalizar perguntas”.</div>';$('cTab').innerHTML='';return}
+  const W=Math.max(300,($('cGrid').clientWidth||640)-44);
+  $('cGrid').innerHTML=F.map(f=>{const B=buckets(f,cR),a=avgRange(f,0,cR),pv=avgRange(f,cR,cR),sc=SC(f);
+    const ai=a!=null?Math.min(5,Math.max(1,Math.round(a))):null;
+    let tr='';if(a!=null&&pv!=null){const d=a-pv;tr=Math.abs(d)<.25?'= Estável':d>0?'↑ Melhor que antes':'↓ Abaixo de antes'}
+    const c=CH[f.id]=Object.assign(cSvg(f,B,W),{B,f});const pts=B.filter(b=>b.v!=null).length;
+    return `<div class="ccard"><div class="ctop"><span class="big" aria-hidden="true">${ai?esc(sc[ai-1].e):'·'}</span><div><h3>${esc(f.q)}</h3><div class="m">${a!=null?'Média: '+esc(sc[ai-1].l||'')+' · '+fmt1(a)+' de 5':'Sem registros neste período'}</div></div>${tr?`<span class="trend" title="comparado aos ${cR} dias anteriores">${tr}</span>`:''}</div>
+      <div class="cv" data-cv="${esc(f.id)}">${pts?c.svg:'<div class="empty" style="margin-top:6px">Registre alguns dias para ver a linha aparecer.</div>'}<div class="ctt" hidden></div></div></div>`}).join('');
+  const D=cData(cR).filter(d=>K['dia_'+ymd(d)]).reverse();
+  $('cTab').innerHTML=D.length?`<table><thead><tr><th>Dia</th>${F.map(f=>`<th>${esc(f.q)}</th>`).join('')}</tr></thead><tbody>${D.map(d=>{const v=K['dia_'+ymd(d)].v||{};return`<tr><td>${br(d)}</td>${F.map(f=>{const x=v[f.id];return`<td>${num(x)?esc(SC(f)[x-1].e+' '+SC(f)[x-1].l)+' ('+x+')':'—'}</td>`}).join('')}</tr>`}).join('')}</tbody></table>`:'<p class="hint">Nenhum dia registrado neste período.</p>'}
+$('cGrid').addEventListener('pointermove',e=>{const r=e.target.closest('[data-hit]');document.querySelectorAll('.ctt').forEach(t=>{if(!r||!t.parentNode.contains(r))t.hidden=true});
+  document.querySelectorAll('.xh').forEach(l=>{if(!r||l.id!=='xh-'+r.dataset.hit)l.setAttribute('visibility','hidden')});if(!r)return;
+  const c=CH[r.dataset.hit],svg=r.ownerSVGElement,bb=svg.getBoundingClientRect(),k=bb.width/svg.viewBox.baseVal.width,x=(e.clientX-bb.left)/k;
+  const i=Math.max(0,Math.min(c.n-1,Math.round(c.n===1?0:(x-c.L)/(c.iw/(c.n-1))))),b=c.B[i],tt=svg.parentNode.querySelector('.ctt'),xh=svg.querySelector('.xh');
+  xh.setAttribute('x1',c.X(i));xh.setAttribute('x2',c.X(i));xh.setAttribute('visibility','visible');
+  const sc=SC(c.f),vi=b.v!=null?Math.round(b.v):0;
+  tt.innerHTML=`<b>${esc(b.lab)}</b>${b.v!=null?esc(sc[vi-1].e+' '+sc[vi-1].l)+' · '+(Number.isInteger(b.v)?b.v:fmt1(b.v))+' de 5':'sem registro'}`;
+  tt.style.left=c.X(i)*k+'px';tt.style.top=(b.v!=null?c.Y(b.v):c.Y(3))*k+'px';tt.hidden=false});
+$('cGrid').addEventListener('pointerleave',()=>{document.querySelectorAll('.ctt').forEach(t=>t.hidden=true);document.querySelectorAll('.xh').forEach(l=>l.setAttribute('visibility','hidden'))});
+$('cRange').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;cR=+b.dataset.r;chartRender()});
+function setChart(on){chartOn=on;$('dChart').hidden=!on;$('dMain').hidden=on;$('dNav').hidden=on;$('dDateL').hidden=on;
+  $('dChartBtn').setAttribute('aria-expanded',on);$('dChartBtn').innerHTML=on?'<span aria-hidden="true">✍️</span> Voltar ao registro':'<span aria-hidden="true">📈</span> Ver minha evolução';
+  $('dLead').textContent=on?'Seu humor, seu corpo e sua disposição ao longo do tempo, a partir do que você registra no diário. Toque na linha para ver cada dia.':'Um minuto por dia. Conte como foi o dia: humor, corpo, disposição e o que mais quiser lembrar. Com o tempo, isso vira um retrato da sua gestação para você e para o seu médico.';
+  if(on){$('dTitle').textContent='Como você tem estado';chartRender()}else dHead()}
+$('dChartBtn').onclick=()=>setChart(!chartOn);
+let rzT;new ResizeObserver(()=>{clearTimeout(rzT);rzT=setTimeout(chartRender,120)}).observe($('dChart'));
+
+/* ---------- atualização ---------- */
+function refresh(load){cover();meds();myMeds();diary();applyTheme();chartRender();
+  const sig=JSON.stringify(fields());if(sig!==dSig||(load&&!dDirty)){dSig=sig;dForm()}
+  if(!hDirty)fillForm('fhist',P().hist||{});}
+dHead();setChart(false);route();refresh();
+}
+</script>
+</body>
+</html>
